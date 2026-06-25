@@ -1,0 +1,17 @@
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.DS_Store
+
+archive/
+Sequential_Peptides/
+
+*.pt
+*.pth
+*.pkl
+
+results/mutation_scan_random_500.csv
+results/mutation_scan_hard_sequences.csv
+results/mutation_scan_KYYQY.csv
+results/best_transformer_model.pt
+results/best_lstm_model.pt
