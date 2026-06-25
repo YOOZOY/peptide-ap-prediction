@@ -10,6 +10,8 @@ Sequential_Peptides/
 *.pth
 *.pkl
 
+comparison.ipynb
+
 results/mutation_scan_random_500.csv
 results/mutation_scan_hard_sequences.csv
 results/mutation_scan_KYYQY.csv
