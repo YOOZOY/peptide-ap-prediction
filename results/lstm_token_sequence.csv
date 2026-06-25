@@ -1,0 +1,2 @@
+encoding,model,test_MAE,test_RMSE,test_R2,best_epoch
+Token Sequence,LSTM,0.03847586363554001,0.048811471006315166,0.9465584754943848,41

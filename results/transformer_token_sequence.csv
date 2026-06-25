@@ -1,0 +1,2 @@
+encoding,model,test_MAE,test_RMSE,test_R2,best_epoch
+Token Sequence,Transformer,0.03792214393615723,0.048025726591313725,0.9482651948928833,25

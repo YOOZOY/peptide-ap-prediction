@@ -1,0 +1,2 @@
+encoding,model,test_MAE,test_RMSE,test_R2,best_epoch
+Combined Features,MLP,0.041304927319288254,0.0525376394142935,0.9380878210067749,11
