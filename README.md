@@ -1,8 +1,16 @@
-# Peptide Aggregation Propensity Prediction with Machine Learning
+# Predicting peptide aggregation propensity from sequence
 
-This repository contains a sequence-based machine-learning project for predicting peptide aggregation propensity (AP) from amino-acid sequences. The project compares classical machine-learning baselines, handcrafted-feature neural networks, and sequence-based neural models, followed by error analysis and Transformer interpretability using in-silico mutation scanning.
+How accurately can a model predict the aggregation propensity (AP) of a short peptide from its sequence? The target comes from coarse-grained molecular dynamics simulations of peptides five to ten residues long. On 3,997 held-out sequences, the LSTM and Transformer had similar mean absolute errors (0.0385 and 0.0379 AP units). For both models, the five-residue peptides had the largest mean absolute error of any length group. [Errors by peptide length](results/error_by_peptide_length.csv)
 
-The goal of this project is not to propose a new state-of-the-art architecture, but to build a complete, reproducible, and interpretable mini research workflow for peptide AP prediction.
+## Try it with the included predictions
+
+From the repository root, run the following command with Python 3. It reads the saved test predictions and recomputes mean absolute error, root mean squared error and R² using the standard library.
+
+```sh
+python examples/summarize_predictions.py
+```
+
+For a one-page overview, read the [project summary](project_summary.pdf). To explore where the models make errors, open the [error analysis notebook](04_error_analysis.ipynb). It uses the same [test predictions](results/test_predictions_all_models.csv). The [training instructions](#11-how-to-run) cover the full workflow.
 
 ---
 
@@ -26,7 +34,7 @@ To address this question, the project includes:
 
 ## 2. Dataset
 
-The project uses a public peptide aggregation propensity dataset derived from coarse-grained molecular dynamics (CGMD) simulations.
+The AP labels are derived from coarse-grained molecular dynamics (CGMD) simulations. The regression data and published splits used here are available in [Liu et al.’s data repository at the matching commit](https://github.com/Zihan-Liu-00/BiB_ADV-SCI--DL_for_Peptide/tree/695f95f7c6cc942f25a5fc2654b974cb3cc8ab92/Sequential_Peptides).
 
 The dataset contains peptide sequences from pentapeptides to decapeptides and their corresponding aggregation propensity labels. In this project, the main files are expected to be placed under:
 
@@ -191,9 +199,9 @@ The Transformer model achieved the best overall performance among the neural-net
 | ----------- | ----------------------------- | -------: | --------: | ------: |
 | MLP         | Combined handcrafted features |   0.0413 |    0.0525 |  0.9381 |
 | LSTM        | Tokenized sequence            |   0.0385 |    0.0488 |  0.9466 |
-| Transformer | Tokenized sequence            |   0.0381 |    0.0482 |  0.9480 |
+| Transformer | Tokenized sequence            |   0.0379 |    0.0480 |  0.9483 |
 
-The results suggest that sequence-based neural models can capture information beyond global amino-acid composition, simple positional encoding, and peptide length.
+These metrics use the [saved predictions](results/test_predictions_all_models.csv) from one training run. They measure agreement with simulation-derived AP on this split.
 
 Among the classical baselines, the best combined-feature model was HistGradientBoosting, which achieved:
 
@@ -217,7 +225,7 @@ This figure shows the distribution of AP labels in the dataset. Understanding th
 
 ![Model Comparison](figures/model_comparison.png)
 
-This figure compares the predictive performance of different neural-network models.
+The chart compares the three neural networks with the strongest classical baseline, histogram gradient boosting (HGB).
 
 ### 8.3 Transformer Predictions vs True AP
 
@@ -318,7 +326,7 @@ pip install -r requirements.txt
 
 The raw peptide sequence data are not included in this public repository.
 
-To reproduce the full workflow, please prepare the following files and place them under:
+For the training workflow, download the four regression CSVs listed below from the [upstream dataset](https://github.com/Zihan-Liu-00/BiB_ADV-SCI--DL_for_Peptide/tree/695f95f7c6cc942f25a5fc2654b974cb3cc8ab92/Sequential_Peptides) and place them under:
 
 ```text
 Sequential_Peptides/
