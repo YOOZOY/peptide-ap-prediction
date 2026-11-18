@@ -1,6 +1,6 @@
 # Predicting peptide aggregation propensity from sequence
 
-How accurately can a model predict the aggregation propensity (AP) of a short peptide from its sequence? The target comes from coarse-grained molecular dynamics simulations of peptides five to ten residues long. On 3,997 held-out sequences, the LSTM and Transformer had similar mean absolute errors (0.0385 and 0.0379 AP units). For both models, the five-residue peptides had the largest mean absolute error of any length group. [Errors by peptide length](results/error_by_peptide_length.csv)
+How accurately can a model predict the aggregation propensity (AP) of a short peptide from its sequence? The target comes from coarse-grained molecular dynamics simulations of peptides five to ten residues long. On 3,997 held-out sequences, the LSTM and Transformer had similar mean absolute errors (0.0385 and 0.0379 AP units). Both made larger absolute errors on five-residue peptides than on ten-residue peptides. The five-residue group also had a wider spread of simulated AP values, and both models improved more over a simple baseline in that group. [Length and model comparisons](#error-relative-to-a-length-only-baseline)
 
 ## Try it with the included predictions
 
@@ -265,6 +265,30 @@ The test-set error analysis revealed several patterns:
 6. Some high-error cases involved complex interactions among aromatic, charged, and polar residues.
 
 This suggests that the model captures important sequence-dependent information, but extreme AP samples remain more challenging.
+
+### Error relative to a length-only baseline
+
+How much does the sequence model add if peptide length is already known? For each length from five to ten, a baseline predicts the median AP of that length in the original training split. We compare each saved model prediction with that baseline on the same test peptides. The table below shows the shortest and longest groups for the Transformer.
+
+| Test group | Peptides | SD of reference AP | Baseline MAE | Transformer MAE | MAE reduction vs baseline | Within-length R² |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Five residues | 666 | 0.2873 | 0.2205 | 0.0465 | 78.9% | 0.9582 |
+| Ten residues | 841 | 0.1560 | 0.1208 | 0.0336 | 72.2% | 0.9261 |
+
+The Transformer made larger errors in AP units on five-residue peptides, yet reduced the baseline error by an additional **6.69 percentage points** (pointwise 95% bootstrap interval **4.04 to 9.35**). The MLP and LSTM showed the same direction for this five-versus-ten comparison. Within-length R² uses the test-group mean to calculate the variation in the reference labels. Differences in the distribution of these labels matter when comparing lengths. [All six lengths and three models](results/length_evaluation/by_length.csv) · [Five-minus-ten contrasts](results/length_evaluation/endpoint_contrasts.csv)
+
+![Raw MAE and relative MAE reduction by peptide length for MLP, LSTM and Transformer](figures/error_relative_to_length_baseline.png)
+
+Comparing models on **the same peptides**, the Transformer minus LSTM difference in MAE was **−0.00055 AP** (95% interval **−0.00124 to +0.00013**). This split gives little basis for choosing between them on MAE. The corresponding contrasts against the MLP favored both the Transformer (−0.00338 AP) and the LSTM (−0.00283 AP). Weighting all six lengths equally gave similar contrasts. [Paired estimates and intervals](results/length_evaluation/paired_mae_contrasts.csv)
+
+These are exploratory comparisons of fixed predictions. The 10,000 bootstrap draws resample peptide rows within each length, keeping the label and all three predictions together (seed 20261118). The intervals condition on these trained models, the six training medians and the observed sample sizes. Related sequences may share errors. Training-seed variation, independent simulation sources and experimental aggregation lie outside this comparison.
+
+To reproduce the tables and figure, place the pinned [upstream regression training CSV](https://github.com/Zihan-Liu-00/BiB_ADV-SCI--DL_for_Peptide/blob/695f95f7c6cc942f25a5fc2654b974cb3cc8ab92/Sequential_Peptides/train_seqs.csv) under `Sequential_Peptides/`. The analysis uses NumPy and pandas. The plotting command uses Matplotlib. Run both from the repository root.
+
+```sh
+python analysis/evaluate_by_length.py --training-csv Sequential_Peptides/train_seqs.csv
+python analysis/plot_length_evaluation.py
+```
 
 ---
 

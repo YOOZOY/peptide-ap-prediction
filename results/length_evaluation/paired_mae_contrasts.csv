@@ -1,0 +1,7 @@
+weighting,n,model_a,model_b,mae_a_minus_b,ci95_lower,ci95_upper
+observed_length_mix,3997,Transformer,LSTM,-0.000553718,-0.001242840,0.000134209
+observed_length_mix,3997,Transformer,MLP,-0.003382785,-0.004148583,-0.002641987
+observed_length_mix,3997,LSTM,MLP,-0.002829067,-0.003672216,-0.002015171
+equal_length,3997,Transformer,LSTM,-0.000549663,-0.001252243,0.000148000
+equal_length,3997,Transformer,MLP,-0.003448006,-0.004220836,-0.002694812
+equal_length,3997,LSTM,MLP,-0.002898343,-0.003754940,-0.002077433
